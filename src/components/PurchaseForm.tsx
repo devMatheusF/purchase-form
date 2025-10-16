@@ -10,6 +10,7 @@ interface FormData {
 }
 
 export default function PurchaseForm() {
+  //TODO: mudar para estrutura do IProcure
   const [formData, setFormData] = useState<FormData>({
     name: '',
     department: '',
@@ -41,6 +42,8 @@ export default function PurchaseForm() {
   }, []);
 
   let saveTimeout: number | undefined;
+  //esse cara basicamente faz um debounce para salvar o rascunho
+  //ou seja, espera o usuario parar de digitar por 700ms para salvar
   const saveDraft = (data: FormData, files: File[]) => {
     clearTimeout(saveTimeout);
     saveTimeout = window.setTimeout(async () => {
